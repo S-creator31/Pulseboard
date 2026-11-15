@@ -4,6 +4,20 @@
 
 ---
 
+## 🌐 Live Demo
+
+| | |
+|---|---|
+| **Frontend** | https://pulseboard-six-theta.vercel.app |
+| **Backend API** | https://pulseboard-api-jbql.onrender.com |
+| **Source** | https://github.com/S-creator31/Pulseboard |
+
+> **Heads-up:** the backend runs on Render's free tier and sleeps after ~15 minutes of inactivity. The first request can take ~50 seconds, so open the API URL once before a demo to wake it up.
+
+Sign in with any of the [demo credentials](#-demo-credentials) below.
+
+---
+
 ## 🌟 Overview & Architecture
 
 PulseBoard bridges the gap between simple visual Kanban boards and heavyweight enterprise project-management tools. It provides small agile engineering teams with continuous schedule clarity, effort transparency, and flow bottleneck detection directly derived from board activity.
@@ -85,18 +99,30 @@ PulseBoard bridges the gap between simple visual Kanban boards and heavyweight e
 > 
 > The pipeline is **completely live**: moving cards or logging 30 minutes in front of an evaluator immediately generates live `TaskStatusHistory`, `TimeEntry`, and `ActivityLog` documents reflected across the app.
 
-### Demo Board Seed Summary:
-- **Board**: `PulseBoard Core Platform`
-- **Users**: 5 team members (Alex Rivera, Shlok Patel, Tushar Sharma, Keshav Rao, Riya Sen)
-- **Sprints**: 4 two-week Sprints (3 closed, 1 active with 6 days remaining)
-- **Tasks**: 68 tasks with story points, estimates, and priorities
-- **Historical Transitions**: 186 status history documents
-- **Time Entries**: 109 effort log entries
-- **Dependencies**: 9 task dependency edges with a verified critical path
+### Demo Board (live deployment): `Orbit App v2.0 Release`
+- **Team**: 4 members (Aarav Mehta, Priya Nair, Rohan Iyer, Ananya Reddy)
+- **Sprints**: 4 sprints — *Foundation & Onboarding*, *Catalogue & Search*, *Cart, Checkout & Payments*, *Order Tracking & Notifications*
+- **Data**: tasks with story points, estimates and priorities, plus status history, time entries, activity logs and task dependencies with a verified critical path
+
+> The repository's `npm run seed:demo` script generates a separate board, `PulseBoard Core Platform`, with its own accounts (see *Local seed accounts* below).
 
 ---
 
 ## 🔑 Demo Credentials
+
+Use these accounts on the live demo (all four share the same password):
+
+| Role | Name | Email | Password |
+|---|---|---|---|
+| **Owner / Admin** | Aarav Mehta | `aarav.mehta@lumenstack.in` | `Lumen@2026!` |
+| **Admin** | Priya Nair | `priya.nair@lumenstack.in` | `Lumen@2026!` |
+| **Member** | Rohan Iyer | `rohan.iyer@lumenstack.in` | `Lumen@2026!` |
+| **Member** | Ananya Reddy | `ananya.reddy@lumenstack.in` | `Lumen@2026!` |
+
+> These are demo-only accounts for evaluation. Never reuse this password for a real account.
+
+<details>
+<summary><b>Local seed accounts</b> (created by <code>npm run seed:demo</code>)</summary>
 
 | Role | Name | Email | Password |
 |---|---|---|---|
@@ -105,6 +131,8 @@ PulseBoard bridges the gap between simple visual Kanban boards and heavyweight e
 | **Member** | Tushar Sharma | `tushar@pulseboard.dev` | `Password123!` |
 | **Member** | Keshav Rao | `keshav@pulseboard.dev` | `Password123!` |
 | **Member** | Riya Sen | `riya@pulseboard.dev` | `Password123!` |
+
+</details>
 
 ---
 
@@ -119,11 +147,15 @@ npm start          # Runs backend on http://localhost:5000
 
 ```
 
-For AI task breakdowns, add your Groq API key to `server/.env`:
+Create `server/.env` before starting the backend:
 ```env
-GROQ_API_KEY=your_groq_api_key_here
+MONGO_URI=mongodb://localhost:27017/pulseboard   # or your MongoDB Atlas connection string
+JWT_SECRET=change_me_to_a_long_random_string
+PORT=5000                                        # optional, defaults to 5000
+CLIENT_ORIGIN=http://localhost:3000              # allowed frontend origin (CORS)
+GROQ_API_KEY=your_groq_api_key_here              # optional, enables AI features
 ```
-Get a free key from [Groq Console](https://console.groq.com/keys). Keep this key server-side and never add it to the client or commit it.
+Get a free Groq key from [Groq Console](https://console.groq.com/keys). Keep this key server-side and never add it to the client or commit it. Without it, the AI features return nothing.
 
 ### 2. Start Frontend
 ```bash
@@ -145,7 +177,7 @@ npm test           # Runs pure CPM tests and Zod constraints
 
 1. **Board & Stat Rail (0:00)**: Open `/board/[id]`. Highlight active Sprint 4, days remaining, points burned vs committed, blocked task indicator, and the burndown sparkline.
 2. **AI Delivery Digest (0:40)**: Navigate to `/analytics`. Hover over metric chips to demonstrate hover provenance queries (zero-hallucination guarantee).
-3. **Delivery Health Strip (1:30)**: Review SPI (0.92), CPI, zero-float count, and stale card detection.
+3. **Delivery Health Strip (1:30)**: Review SPI, CPI, zero-float count, and stale card detection.
 4. **Burndown & Sprint Switcher (2:20)**: Walk through closed sprints using the sprint switcher; demonstrate scope-added bands and cycle-time p50/p85 lines.
 5. **Timeline & Critical Path (3:10)**: Switch to `/timeline`. Toggle "Highlight Critical Path" to fade non-critical tasks to 25% opacity.
 6. **PERT Network View (3:40)**: Switch to PERT view. Show Activity-on-Node boxes with ES/EF and LS/LF float, plus convergence ring highlights.
